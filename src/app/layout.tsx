@@ -4,7 +4,7 @@ import './globals.css';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'FixItFast',
+  title: 'FixFast',
   description: 'Your one-stop mobile repair service.',
 };
 
