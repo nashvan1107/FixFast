@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "RepairRequest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RepairRequest",
+      "type": "object",
+      "description": "Represents a repair request submitted by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the repair request."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N RepairRequest)"
+        },
+        "brand": {
+          "type": "string",
+          "description": "The brand of the mobile device."
+        },
+        "model": {
+          "type": "string",
+          "description": "The model of the mobile device."
+        },
+        "problemDescription": {
+          "type": "string",
+          "description": "A description of the problem reported by the user."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "URLs of images uploaded by the user to show the damage.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requestDate": {
+          "type": "string",
+          "description": "The date and time the repair request was submitted.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the repair request (e.g., 'pending', 'in progress', 'completed')."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "brand",
+        "model",
+        "problemDescription",
+        "requestDate",
+        "status"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the mobile repair application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number of the user."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "phoneNumber"
+      ]
+    },
+    "Admin": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Admin",
+      "type": "object",
+      "description": "Represents an administrator who manages the repair requests.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the administrator."
+        },
+        "username": {
+          "type": "string",
+          "description": "The username of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the administrator.",
+          "format": "email"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email"
+      ]
+    },
+    "Message": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Message",
+      "type": "object",
+      "description": "Represents a message exchanged between a user and an admin regarding a repair request.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the message."
+        },
+        "repairRequestId": {
+          "type": "string",
+          "description": "Reference to RepairRequest. (Relationship: RepairRequest 1:N Message)"
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Reference to User or Admin who sent the message."
+        },
+        "senderType": {
+          "type": "string",
+          "description": "The type of the sender, either 'user' or 'admin'."
+        },
+        "messageText": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The date and time the message was sent.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "repairRequestId",
+        "senderId",
+        "senderType",
+        "messageText",
+        "timestamp"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles.  Uses path-based ownership: only the user themselves can modify their profile data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/repairRequests/{repairRequestId}",
+        "definition": {
+          "entityName": "RepairRequest",
+          "schema": {
+            "$ref": "#/backend/entities/RepairRequest"
+          },
+          "description": "Stores repair requests submitted by users. Path-based ownership: only the user can modify their requests.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "repairRequestId",
+              "description": "The unique identifier of the repair request."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/repairRequests/{repairRequestId}/messages/{messageId}",
+        "definition": {
+          "entityName": "Message",
+          "schema": {
+            "$ref": "#/backend/entities/Message"
+          },
+          "description": "Stores messages related to a specific repair request. Messages can be created by either the user or an admin.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who created the repair request."
+            },
+            {
+              "name": "repairRequestId",
+              "description": "The unique identifier of the repair request to which the message belongs."
+            },
+            {
+              "name": "messageId",
+              "description": "The unique identifier of the message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{adminId}",
+        "definition": {
+          "entityName": "Admin",
+          "schema": {
+            "$ref": "#/backend/entities/Admin"
+          },
+          "description": "Collection of admin role assignments. Document existence determines admin privileges.",
+          "params": [
+            {
+              "name": "adminId",
+              "description": "The unique identifier of the administrator."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the FixItFast mobile repair application, focusing on secure and scalable data management.  The structure leverages path-based ownership for user-submitted repair requests and a separate collection for admin roles.  Messages are stored as subcollections of repair requests to facilitate easy retrieval of communication history. This design prioritizes authorization independence to ensure that security rules can be applied without relying on complex hierarchical data retrieval (`get()` calls). This is achieved through denormalization where necessary.\n\n*   **Users**: User data is stored in `/users/{userId}`. This uses Path-Based ownership, a simple and secure approach.\n*   **Repair Requests**: Each user's repair requests are stored in a subcollection `/users/{userId}/repairRequests/{repairRequestId}`. This structure facilitates easy querying of a user's repair requests and enforces ownership.\n*   **Messages:** Messages related to a repair request are stored in `/users/{userId}/repairRequests/{repairRequestId}/messages/{messageId}`. This allows for efficient retrieval of messages associated with a specific repair request.\n*   **Admins**: Admin roles are managed using document existence in the `/roles_admin/{adminId}` collection, which simplifies rule writing (checking for document existence is more efficient than checking field values).\n\nThis design ensures Authorization Independence by avoiding the need for `get()` calls in security rules. Access to repair requests and messages is directly tied to the user's ID in the path. Admin access is determined by the existence of a document in the `/roles_admin` collection.  QAPs are supported by segregating user data and admin roles. The path-based ownership model allows listing all repair requests for a specific user, without requiring filtering. Admin roles can be verified without reading user documents. The separation of user data and admin roles also simplifies security rules and prevents unauthorized access."
+  }
+}
