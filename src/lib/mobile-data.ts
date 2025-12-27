@@ -18,7 +18,7 @@ export type Problem = {
 };
 
 export type ProblemCategory = {
-  id: string;
+  id:string;
   name: string;
   icon: ComponentType<{ className?: string }>;
   problems: Problem[];
@@ -39,6 +39,18 @@ export const brands: Brand[] = [
   { id: 'lg', name: 'LG' },
   { id: 'asus', name: 'Asus' },
   { id: 'realme', name: 'Realme' },
+  { id: 'nothing', name: 'Nothing'},
+  { id: 'tecno', name: 'Tecno'},
+  { id: 'infinix', name: 'Infinix'},
+  { id: 'honor', name: 'Honor'},
+  { id: 'redmagic', name: 'Redmagic'},
+  { id: 'micromax', name: 'Micromax'},
+  { id: 'lava', name: 'Lava'},
+  { id: 'jio', name: 'Jio'},
+  { id: 'ikall', name: 'IKall'},
+  { id: 'itel', name: 'Itel'},
+  { id: 'letv', name: 'LeTV'},
+  { id: 'lyf', name: 'LYF'},
 ];
 
 export const models: Model[] = [
@@ -144,6 +156,49 @@ export const models: Model[] = [
   // Realme
   { id: 'realme-gt-6', name: 'Realme GT 6', brandId: 'realme' },
   { id: 'realme-12-pro-plus', name: 'Realme 12 Pro+', brandId: 'realme' },
+
+  // Nothing
+  { id: 'nothing-phone-2a', name: 'Phone (2a)', brandId: 'nothing' },
+  { id: 'nothing-phone-2', name: 'Phone (2)', brandId: 'nothing' },
+  { id: 'nothing-phone-1', name: 'Phone (1)', brandId: 'nothing' },
+  
+  // Tecno
+  { id: 'tecno-camon-30-premier', name: 'Camon 30 Premier', brandId: 'tecno' },
+  { id: 'tecno-pova-6-pro', name: 'Pova 6 Pro', brandId: 'tecno' },
+  
+  // Infinix
+  { id: 'infinix-note-40-pro-plus', name: 'Note 40 Pro+', brandId: 'infinix' },
+  { id: 'infinix-gt-20-pro', name: 'GT 20 Pro', brandId: 'infinix' },
+  
+  // Honor
+  { id: 'honor-magic-6-pro', name: 'Magic 6 Pro', brandId: 'honor' },
+  { id: 'honor-200-pro', name: 'Honor 200 Pro', brandId: 'honor' },
+
+  // Redmagic
+  { id: 'redmagic-9-pro-plus', name: '9 Pro+', brandId: 'redmagic' },
+  { id: 'redmagic-8s-pro-plus', name: '8S Pro+', brandId: 'redmagic' },
+  
+  // Micromax
+  { id: 'micromax-in-note-2', name: 'IN Note 2', brandId: 'micromax' },
+
+  // Lava
+  { id: 'lava-agni-2', name: 'Agni 2', brandId: 'lava' },
+  { id: 'lava-blaze-curve', name: 'Blaze Curve', brandId: 'lava' },
+  
+  // Jio
+  { id: 'jio-phone-next', name: 'Phone Next', brandId: 'jio' },
+
+  // IKall
+  { id: 'ikall-z19-pro', name: 'Z19 Pro', brandId: 'ikall' },
+
+  // Itel
+  { id: 'itel-s24', name: 'S24', brandId: 'itel' },
+
+  // LeTV
+  { id: 'letv-y1-pro', name: 'Y1 Pro', brandId: 'letv' },
+
+  // LYF
+  { id: 'lyf-earth-2', name: 'Earth 2', brandId: 'lyf' },
 ];
 
 export const problemCategories: ProblemCategory[] = [

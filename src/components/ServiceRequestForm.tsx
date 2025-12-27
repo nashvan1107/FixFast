@@ -39,6 +39,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Paperclip } from "lucide-react";
+import { useAuth, useFirestore } from "@/firebase";
+import { addDocumentNonBlocking, initiateAnonymousSignIn } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { useEffect } from "react";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -73,6 +77,12 @@ type ServiceRequestFormValues = z.infer<typeof serviceRequestSchema>;
 export function ServiceRequestForm() {
   const [availableModels, setAvailableModels] = useState<Model[]>([]);
   const { toast } = useToast();
+  const auth = useAuth();
+  const firestore = useFirestore();
+
+  useEffect(() => {
+    initiateAnonymousSignIn(auth);
+  }, [auth]);
 
   const form = useForm<ServiceRequestFormValues>({
     resolver: zodResolver(serviceRequestSchema),
@@ -94,9 +104,38 @@ export function ServiceRequestForm() {
   }
 
   async function onSubmit(data: ServiceRequestFormValues) {
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    console.log(data);
+    if (!auth.currentUser) {
+      toast({
+        variant: "destructive",
+        title: "Authentication Error",
+        description: "Could not submit request. Please try again.",
+      });
+      return;
+    }
+
+    const problemDescriptions = data.problems.map(problemId => {
+      for (const category of problemCategories) {
+        const problem = category.problems.find(p => p.id === problemId);
+        if (problem) return problem.label;
+      }
+      return problemId;
+    });
+    
+    const newRequest = {
+      ...data,
+      userId: auth.currentUser.uid,
+      requestDate: new Date().toISOString(),
+      status: 'pending',
+      imageUrls: [],
+      problemDescription: problemDescriptions.join(', '),
+    };
+
+    delete newRequest.images; 
+    delete newRequest.problems;
+
+    const repairRequestsRef = collection(firestore, 'users', auth.currentUser.uid, 'repairRequests');
+    await addDocumentNonBlocking(repairRequestsRef, newRequest);
+    
     toast({
       title: "Request Submitted!",
       description: "We've received your repair request and will get back to you shortly.",
