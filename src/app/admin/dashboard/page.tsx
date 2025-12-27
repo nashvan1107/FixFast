@@ -110,7 +110,10 @@ export default function AdminDashboard() {
                     <TableCell>
                       <div>{request.name}</div>
                       <div className="text-sm text-muted-foreground">
-                        {request.email}
+                        {request.phoneNumber}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        {request.place}
                       </div>
                     </TableCell>
                     <TableCell>

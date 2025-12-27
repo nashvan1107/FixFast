@@ -49,7 +49,8 @@ const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 const serviceRequestSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
+  phoneNumber: z.string().min(10, "Please enter a valid phone number."),
+  place: z.string().min(2, "Place must be at least 2 characters."),
   brand: z.string({ required_error: "Please select a brand." }),
   model: z.string({ required_error: "Please select a model." }),
   problems: z.array(z.string()).min(1, "Please select at least one problem."),
@@ -88,7 +89,8 @@ export function ServiceRequestForm() {
     resolver: zodResolver(serviceRequestSchema),
     defaultValues: {
       name: "",
-      email: "",
+      phoneNumber: "",
+      place: "",
       problems: [],
       description: "",
     },
@@ -170,12 +172,25 @@ export function ServiceRequestForm() {
                 />
                 <FormField
                   control={form.control}
-                  name="email"
+                  name="phoneNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email Address</FormLabel>
+                      <FormLabel>Phone Number</FormLabel>
                       <FormControl>
-                        <Input placeholder="you@example.com" {...field} />
+                        <Input placeholder="e.g. 123-456-7890" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="place"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Your Place</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g. New York, USA" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
