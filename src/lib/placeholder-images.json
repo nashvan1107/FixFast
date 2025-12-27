@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-repair",
+      "description": "A close-up of a person repairing a smartphone.",
+      "imageUrl": "https://images.unsplash.com/photo-1588515603068-adb330f26e92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwaG9uZSUyMHJlcGFpcnxlbnwwfHx8fDE3NjY3NDM3MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "phone repair"
+    }
+  ]
 }
